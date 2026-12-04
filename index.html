@@ -20,6 +20,9 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- 3D Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 
 <body>
@@ -44,6 +47,7 @@
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
+                <a href="#level-design">3D Levels</a>
                 <a href="#internships">Internships</a>
                 <a href="#education">Timeline</a>
                 <a href="#contact">Contact</a>
@@ -150,7 +154,20 @@
 
             <div class="about-3d-container reveal-up" style="transition-delay: 0.2s">
                 <div class="desk-hardware-title">Sys.Hardware_Setup()</div>
-                <div id="about-3d-desk"></div>
+                <div id="about-3d-desk">
+                    <model-viewer
+                        src="assets/models/gaming_setup_naturalism_render_for_Webside_CYCLES.glb"
+                        alt="3D Gaming Hardware Setup"
+                        camera-controls
+                        touch-action="pan-y"
+                        auto-rotate
+                        auto-rotate-delay="1500"
+                        rotation-per-second="15deg"
+                        shadow-intensity="1"
+                        exposure="1.1"
+                        style="width: 100%; height: 100%; display: block; --poster-color: transparent;">
+                    </model-viewer>
+                </div>
                 <div class="desk-hints">DRAG/TOUCH TO ROTATE | SCROLL/PINCH TO ZOOM</div>
             </div>
         </section>
@@ -248,6 +265,81 @@
                         <div class="tech-stack">
                             <span>Python</span><span>OCR</span><span>TTS</span><span>PySide6</span>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Level Design Section -->
+        <section id="level-design" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="cyber-bracket">&lt;</span>3D_Level_Design <span class="cyber-bracket">/&gt;</span>
+                </h2>
+                <p class="section-subtitle">Interactive 3D environments &mdash; drag to rotate any angle, scroll to zoom</p>
+            </div>
+
+            <div class="levels-grid">
+                <div class="level-card reveal-up">
+                    <div class="level-viewer-wrap">
+                        <model-viewer
+                            src="assets/models/Level%201.glb"
+                            alt="3D Level 1 Design"
+                            camera-controls
+                            touch-action="pan-y"
+                            auto-rotate
+                            auto-rotate-delay="1500"
+                            rotation-per-second="18deg"
+                            shadow-intensity="1"
+                            exposure="1.1"
+                            loading="lazy">
+                        </model-viewer>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 1</h3>
+                        <span class="level-hint"><i class="fas fa-cube"></i> Drag 360&deg; &bull; Scroll to Zoom</span>
+                    </div>
+                </div>
+
+                <div class="level-card reveal-up">
+                    <div class="level-viewer-wrap">
+                        <model-viewer
+                            src="assets/models/Level%205.glb"
+                            alt="3D Level 5 Design"
+                            camera-controls
+                            touch-action="pan-y"
+                            auto-rotate
+                            auto-rotate-delay="1500"
+                            rotation-per-second="18deg"
+                            shadow-intensity="1"
+                            exposure="1.1"
+                            loading="lazy">
+                        </model-viewer>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 5</h3>
+                        <span class="level-hint"><i class="fas fa-cube"></i> Drag 360&deg; &bull; Scroll to Zoom</span>
+                    </div>
+                </div>
+
+                <div class="level-card reveal-up">
+                    <div class="level-viewer-wrap">
+                        <model-viewer
+                            src="assets/models/Level%206.glb"
+                            alt="3D Level 6 Design"
+                            camera-controls
+                            touch-action="pan-y"
+                            auto-rotate
+                            auto-rotate-delay="1500"
+                            rotation-per-second="18deg"
+                            shadow-intensity="1"
+                            exposure="1.1"
+                            loading="lazy">
+                        </model-viewer>
+                    </div>
+                    <div class="level-info">
+                        <h3>Level 6</h3>
+                        <span class="level-hint"><i class="fas fa-cube"></i> Drag 360&deg; &bull; Scroll to Zoom</span>
                     </div>
                 </div>
             </div>
