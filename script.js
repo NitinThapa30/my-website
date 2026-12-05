@@ -1562,3 +1562,89 @@ function initGlowCards() {
 }
 
 document.addEventListener('DOMContentLoaded', initGlowCards);
+
+
+// Executed_Modules 4-Project Auto-Slider (Right-to-Left + Mouse Drag + Keyboard)
+document.addEventListener('DOMContentLoaded', () => {
+    const viewport = document.getElementById('projects-slider-viewport');
+    const track = document.getElementById('projects-slider-track');
+    if (!viewport || !track) return;
+
+    const originalCards = Array.from(track.children);
+    originalCards.forEach(card => {
+        card.classList.remove('reveal-up');
+        const clone = card.cloneNode(true);
+        clone.classList.remove('reveal-up');
+        track.appendChild(clone);
+    });
+
+    track.style.transition = 'none';
+    let offset = 0;
+    let isPaused = false;
+    let isDragging = false;
+    let startX = 0;
+    let dragStartOffset = 0;
+    const speed = 0.6; // pixels per frame right-to-left
+
+    function getHalfWidth() {
+        return track.scrollWidth / 2;
+    }
+
+    function normalizeOffset() {
+        const half = getHalfWidth();
+        if (half <= 0) return;
+        offset = ((offset % half) + half) % half;
+    }
+
+    function animate() {
+        if (!isPaused && !isDragging) {
+            offset += speed;
+            normalizeOffset();
+            track.style.transform = `translateX(-${offset}px)`;
+        }
+        requestAnimationFrame(animate);
+    }
+
+    viewport.addEventListener('mouseenter', () => { isPaused = true; });
+    viewport.addEventListener('mouseleave', () => {
+        isPaused = false;
+        isDragging = false;
+        viewport.style.cursor = 'grab';
+    });
+
+    viewport.style.cursor = 'grab';
+    viewport.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        dragStartOffset = offset;
+        viewport.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        offset = dragStartOffset - dx;
+        normalizeOffset();
+        track.style.transform = `translateX(-${offset}px)`;
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.style.cursor = 'grab';
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            offset += 120;
+            normalizeOffset();
+            track.style.transform = `translateX(-${offset}px)`;
+        } else if (e.key === 'ArrowLeft') {
+            offset -= 120;
+            normalizeOffset();
+            track.style.transform = `translateX(-${offset}px)`;
+        }
+    });
+
+    requestAnimationFrame(animate);
+});

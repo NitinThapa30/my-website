@@ -163,9 +163,10 @@
                         auto-rotate
                         auto-rotate-delay="1500"
                         rotation-per-second="15deg"
-                        camera-orbit="35deg 75deg 45%"
-                        min-camera-orbit="auto auto 25%"
-                        field-of-view="26deg"
+                        camera-orbit="35deg 75deg 35%"
+                        min-camera-orbit="auto auto 20%"
+                        max-camera-orbit="auto auto 60%"
+                        field-of-view="22deg"
                         shadow-intensity="1"
                         exposure="1.1"
                         style="width: 100%; height: 100%; display: block; --poster-color: transparent;">
@@ -225,7 +226,46 @@
                 </h2>
             </div>
 
-            <div class="project-grid">
+            <div class="projects-slider-container">
+                <div class="projects-slider-viewport" id="projects-slider-viewport" tabindex="0">
+                    <div class="project-grid projects-slider-track" id="projects-slider-track">
+                <!-- Project: Temporary Vessel -->
+                <div class="project-card-3d reveal-up" data-tilt data-tilt-max="10" data-tilt-speed="400"
+                    data-tilt-glare="true" data-tilt-max-glare="0.2" data-glow style="--base: 190; --spread: 200;">
+                    <div class="glow-inner" data-glow></div>
+                    <div class="project-content">
+                        <div class="project-icon"><i class="fas fa-puzzle-piece"></i></div>
+                        <h3>Temporary Vessel</h3>
+                        <p class="proj-subtitle">Game Design &bull; 08/2026 &ndash; 11/2026</p>
+                        <ul class="cyber-list">
+                            <li>Designed six progressive puzzle levels and the final sequence.</li>
+                            <li>Defined core gameplay mechanics, creature lifespans, corpse physics, and spirit limits.</li>
+                            <li>Crafted puzzle pacing and an emotional narrative arc through meaningful player choices.</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span>Unity</span><span>Game Design</span><span>Level Design</span><span>Puzzle Mechanics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project: NexusXD -->
+                <div class="project-card-3d reveal-up" data-tilt data-tilt-max="10" data-tilt-speed="400"
+                    data-tilt-glare="true" data-tilt-max-glare="0.2" data-glow style="--base: 260; --spread: 200;">
+                    <div class="glow-inner" data-glow></div>
+                    <div class="project-content">
+                        <div class="project-icon"><i class="fas fa-gamepad"></i></div>
+                        <h3>NexusXD</h3>
+                        <p class="proj-subtitle">Game Reviews Website &bull; 03/2026 &ndash; Present</p>
+                        <ul class="cyber-list">
+                            <li>Developed a gaming platform integrating the IGDB API for game discovery and reviews.</li>
+                            <li>Implemented trending titles, gaming news, and release tracking features.</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span>IGDB API</span><span>Web Dev</span><span>Game Discovery</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Project 1 -->
                 <div class="project-card-3d reveal-up" data-tilt data-tilt-max="10" data-tilt-speed="400"
                     data-tilt-glare="true" data-tilt-max-glare="0.2" data-glow style="--base: 220; --spread: 200;">
@@ -268,6 +308,8 @@
                         <div class="tech-stack">
                             <span>Python</span><span>OCR</span><span>TTS</span><span>PySide6</span>
                         </div>
+                    </div>
+                </div>
                     </div>
                 </div>
             </div>
